@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para minha princesa ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #09070a;
+            color: white;
+            font-family: Georgia, "Times New Roman", serif;
+            overflow-x: hidden;
+        }
+
+        /* ==============================
+           FUNDO
+        ============================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    #4b1d38 0%,
+                    transparent 45%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    #241020 0%,
+                    transparent 40%
+                ),
+                #09070a;
+        }
+
+        /* ==============================
+           ESTRELAS
+        ============================== */
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+
+            width: 2px;
+            height: 2px;
+
+            background: white;
+            border-radius: 50%;
+
+            opacity: .5;
+
+            animation: brilho 3s infinite alternate;
+        }
+
+        @keyframes brilho {
+
+            from {
+                opacity: .15;
+            }
+
+            to {
+                opacity: .8;
+            }
+
+        }
+
+        /* ==============================
+           CORAÇÕES
+        ============================== */
+
+        .heart {
+            position: fixed;
+
+            bottom: -30px;
+
+            color: #ff9fbd;
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            animation: subir linear forwards;
+        }
+
+        @keyframes subir {
+
+            0% {
+                transform:
+                    translateY(0)
+                    scale(.7)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            15% {
+                opacity: .7;
+            }
+
+            100% {
+                transform:
+                    translateY(-110vh)
+                    scale(1.2)
+                    rotate(25deg);
+
+                opacity: 0;
+            }
+
+        }
+
+        /* ==============================
+           TELA DE ENTRADA
+        ============================== */
+
+        #intro {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: #09070a;
+
+            z-index: 100;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 30px;
+
+            transition:
+                opacity 1.2s ease,
+                visibility 1.2s ease;
+        }
+
+        #intro.hidden {
+
+            opacity: 0;
+
+            visibility: hidden;
+        }
+
+        .intro-content {
+
+            max-width: 650px;
+        }
+
+        .intro-small {
+
+            color: #d998b0;
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 11px;
+
+            margin-bottom: 25px;
+        }
+
+        .intro-title {
+
+            font-size:
+                clamp(40px, 8vw, 78px);
+
+            font-weight: normal;
+
+            line-height: 1.05;
+
+            margin-bottom: 25px;
+        }
+
+        .intro-title span {
+
+            color: #ffabc6;
+        }
+
+        .intro-text {
+
+            color: #bdaeb5;
+
+            font-family: Arial, sans-serif;
+
+            line-height: 1.7;
+
+            margin-bottom: 35px;
+        }
+
+        .enter-button {
+
+            border: 1px solid #e994b1;
+
+            background: transparent;
+
+            color: white;
+
+            border-radius: 100px;
+
+            padding: 15px 35px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .enter-button:hover {
+
+            background: #e994b1;
+
+            color: #10080d;
+
+            transform: scale(1.05);
+        }
+
+        /* ==============================
+           CONTROLES DA MÚSICA
+        ============================== */
+
+        #musicControls {
+
+            position: fixed;
+
+            bottom: 25px;
+            right: 25px;
+
+            z-index: 50;
+
+            display: flex;
+
+            gap: 8px;
+        }
+
+        .musicControl {
+
+            width: 48px;
+            height: 48px;
+
+            border:
+                1px solid
+                rgba(255, 171, 198, .45);
+
+            border-radius: 50%;
+
+            background:
+                rgba(20, 10, 16, .78);
+
+            color: #ffabc6;
+
+            backdrop-filter: blur(10px);
+
+            font-family: Arial, sans-serif;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .musicControl:hover {
+
+            background: #ffabc6;
+
+            color: #12090e;
+
+            transform: scale(1.08);
+
+            box-shadow:
+                0 0 30px
+                rgba(255, 171, 198, .25);
+        }
+
+        /* ==============================
+           SEÇÕES
+        ============================== */
+
+        section {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 80px 20px;
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            text-align: center;
+        }
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .date {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 11px;
+
+            letter-spacing: 6px;
+
+            color: #d998b0;
+
+            margin-bottom: 30px;
+        }
+
+        .hero {
+
+            font-size:
+                clamp(55px, 11vw, 110px);
+
+            line-height: .95;
+
+            font-weight: normal;
+        }
+
+        .hero span {
+
+            color: #ffabc6;
+
+            display: block;
+        }
+
+        .hero-subtitle {
+
+            max-width: 620px;
+
+            margin: 35px auto 0;
+
+            color: #c7b9c0;
+
+            font-family: Arial, sans-serif;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+        }
+
+        .arrow {
+
+            margin-top: 60px;
+
+            color: #a88996;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+
+            animation: flutuar 2s infinite;
+        }
+
+        @keyframes flutuar {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+
+        }
+
+        /* ==============================
+           TÍTULOS
+        ============================== */
+
+        .section-label {
+
+            font-family: Arial, sans-serif;
+
+            color: #d998b0;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 5px;
+
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+
+            font-size:
+                clamp(38px, 7vw, 65px);
+
+            font-weight: normal;
+
+            color: #ffabc6;
+
+            margin-bottom: 25px;
+        }
+
+        .section-description {
+
+            color: #bdaeb5;
+
+            font-family: Arial, sans-serif;
+
+            line-height: 1.8;
+
+            max-width: 600px;
+
+            margin: auto;
+        }
+
+        /* ==============================
+           CONTADOR
+        ============================== */
+
+        .countdown {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin-top: 45px;
+        }
+
+        .time {
+
+            min-width: 105px;
+
+            padding: 20px 12px;
+
+            border:
+                1px solid
+                rgba(255, 171, 198, .18);
+
+            background:
+                rgba(255,255,255,.035);
+
+            border-radius: 18px;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .time strong {
+
+            display: block;
+
+            font-size: 35px;
+
+            font-weight: normal;
+
+            color: #ffabc6;
+        }
+
+        .time span {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: #9d8993;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+        }
+
+        /* ==============================
+           TRÊS ANOS
+        ============================== */
+
+        .number-three {
+
+            font-size:
+                clamp(130px, 30vw, 280px);
+
+            line-height: .7;
+
+            margin:
+                70px 0 50px;
+
+            color: transparent;
+
+            -webkit-text-stroke:
+                1px rgba(255, 171, 198, .7);
+
+            text-shadow:
+                0 0 60px
+                rgba(255, 130, 170, .15);
+        }
+
+        /* ==============================
+           CARTA
+        ============================== */
+
+        .letter {
+
+            background:
+                rgba(255,255,255,.045);
+
+            border:
+                1px solid
+                rgba(255,171,198,.14);
+
+            border-radius: 28px;
+
+            padding:
+                clamp(30px, 6vw, 60px);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 30px 100px
+                rgba(0,0,0,.3);
+
+            text-align: left;
+        }
+
+        .letter-top {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+        .letter h2 {
+
+            color: #ffabc6;
+
+            font-weight: normal;
+
+            font-size: 38px;
+        }
+
+        .letter p {
+
+            color: #dfd1d7;
+
+            font-size: 17px;
+
+            line-height: 2;
+
+            margin-bottom: 22px;
+        }
+
+        .signature {
+
+            text-align: right;
+
+            color: #ffabc6;
+
+            font-style: italic;
+
+            font-size: 23px;
+
+            margin-top: 35px;
+        }
+
+        /* ==============================
+           SURPRESA
+        ============================== */
+
+        .secret-button {
+
+            margin-top: 40px;
+
+            padding: 18px 42px;
+
+            border:
+                1px solid
+                #ffabc6;
+
+            background:
+                rgba(255,171,198,.06);
+
+            color: white;
+
+            border-radius: 100px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            letter-spacing: 1px;
+
+            transition: .35s;
+        }
+
+        .secret-button:hover {
+
+            background: #ffabc6;
+
+            color: #12090e;
+
+            transform: scale(1.07);
+
+            box-shadow:
+                0 0 35px
+                rgba(255,171,198,.3);
+        }
+
+        #secret {
+
+            display: none;
+
+            margin-top: 50px;
+
+            animation:
+                revelar 1.3s ease;
+        }
+
+        @keyframes revelar {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(40px)
+                    scale(.96);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+        .secret-box {
+
+            padding: 45px 30px;
+
+            border-radius: 28px;
+
+            background:
+
+                radial-gradient(
+                    circle at center,
+                    rgba(255,125,170,.14),
+                    transparent 65%
+                ),
+
+                rgba(255,255,255,.035);
+
+            border:
+                1px solid
+                rgba(255,171,198,.2);
+        }
+
+        .secret-heart {
+
+            font-size: 55px;
+
+            margin-bottom: 25px;
+
+            animation:
+                pulsar 1.5s infinite;
+        }
+
+        @keyframes pulsar {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+        }
+
+        .secret-box h3 {
+
+            color: #ffabc6;
+
+            font-weight: normal;
+
+            font-size: 36px;
+
+            margin-bottom: 25px;
+        }
+
+        .secret-box p {
+
+            color: #dfd1d7;
+
+            font-size: 17px;
+
+            line-height: 2;
+
+            max-width: 650px;
+
+            margin:
+                0 auto 18px;
+        }
+
+        /* ==============================
+           FINAL
+        ============================== */
+
+        .final-heart {
+
+            font-size: 70px;
+
+            animation:
+                pulsar 1.5s infinite;
+
+            margin-bottom: 30px;
+        }
+
+        .final h2 {
+
+            font-size:
+                clamp(45px, 9vw, 90px);
+
+            font-weight: normal;
+
+            line-height: 1;
+
+            color: #ffabc6;
+        }
+
+        .final p {
+
+            color: #c7b9c0;
+
+            font-family: Arial, sans-serif;
+
+            line-height: 1.8;
+
+            margin-top: 30px;
+
+            font-size: 16px;
+        }
+
+        .final-signature {
+
+            color: #ffabc6 !important;
+
+            font-family: Georgia, serif !important;
+
+            font-size: 23px !important;
+
+            font-style: italic;
+        }
+
+        /* ==============================
+           RODAPÉ
+        ============================== */
+
+        footer {
+
+            padding: 30px;
+
+            text-align: center;
+
+            color: #65535d;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 10px;
+        }
+
+        /* ==============================
+           CELULAR
+        ============================== */
+
+        @media (max-width: 600px) {
+
+            section {
+
+                padding:
+                    70px 18px;
+            }
+
+            .time {
+
+                min-width: 75px;
+
+                padding:
+                    15px 8px;
+            }
+
+            .time strong {
+
+                font-size: 27px;
+            }
+
+            .letter {
+
+                padding:
+                    28px 22px;
+            }
+
+            .letter p,
+            .secret-box p {
+
+                font-size: 16px;
+            }
+
+            #musicControls {
+
+                bottom: 15px;
+
+                right: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- FUNDO -->
+
+    <div class="background"></div>
+
+    <div
+        class="stars"
+        id="stars">
+    </div>
+
+
+    <!-- TELA DE ENTRADA -->
+
+    <div id="intro">
+
+        <div class="intro-content">
+
+            <div class="intro-small">
+                uma pequena surpresa
+            </div>
+
+            <h1 class="intro-title">
+
+                Para você,<br>
+
+                <span>
+                    minha princesa.
+                </span>
+
+            </h1>
+
+            <p class="intro-text">
+
+                Não esqueça de tocar a música quando entrar, minha vida.
+
+            </p>
+
+            <button
+                class="enter-button"
+                onclick="entrar()">
+
+                entrar
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MÚSICA -->
+
+    <audio
+        id="music"
+        loop
+        preload="auto">
+
+        <source
+            src="./margaret-web.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- CONTROLES DA MÚSICA -->
+
+    <div id="musicControls">
+
+        <button
+            class="musicControl"
+            onclick="playMusic()"
+            title="Tocar música">
+
+            ▶
+
+        </button>
+
+        <button
+            class="musicControl"
+            onclick="pauseMusic()"
+            title="Pausar música">
+
+            ⏸
+
+        </button>
+
+    </div>
+
+
+    <!-- HERO -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="date">
+
+                05 • 11
+
+            </div>
+
+
+            <h1 class="hero">
+
+                Feliz 3 anos,
+
+                <span>
+                    meu amor!
+                </span>
+
+            </h1>
+
+
+            <p class="hero-subtitle">
+
+                Hoje é o nosso dia,
+
+                mas eu queria fazer alguma coisa diferente
+                para você lembrar (e nunca se esquecer)
+
+                o quanto é importante para mim.
+
+            </p>
+
+
+            <div class="arrow">
+
+                ↓ continue
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- CONTAGEM -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-label">
+
+            nossa história
+
+        </div>
+
+
+        <h2 class="section-title">
+
+            Estamos juntas há...
+
+        </h2>
+
+
+        <p class="section-description">
+
+            Cada segundo ao seu lado faz parte da nossa história.
+            E eu espero que esse contador continue correndo
+            por muitos e muitos anos.
+
+        </p>
+
+
+        <div class="countdown">
+
+            <div class="time">
+
+                <strong id="days">
+                    0
+                </strong>
+
+                <span>
+                    dias
+                </span>
+
+            </div>
+
+
+            <div class="time">
+
+                <strong id="hours">
+                    0
+                </strong>
+
+                <span>
+                    horas
+                </span>
+
+            </div>
+
+
+            <div class="time">
+
+                <strong id="minutes">
+                    0
+                </strong>
+
+                <span>
+                    minutos
+                </span>
+
+            </div>
+
+
+            <div class="time">
+
+                <strong id="seconds">
+                    0
+                </strong>
+
+                <span>
+                    segundos
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- TRÊS ANOS -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="section-label">
+
+                Nossa
+
+            </div>
+
+
+            <h2 class="section-title">
+
+                E pensar que...
+
+            </h2>
+
+
+            <div class="number-three">
+
+                3
+
+            </div>
+
+
+            <p class="section-description">
+
+                Estamos fazendo TRÊS anos juntas.
+
+                Três anos de muito amor. Três anos aprendendo juntas. 
+                Três anos sem desistir uma da outra. Eu espero que,
+                no futuro, possamos olhar para trás e ver que esses três
+                anos foram apenas o começo de uma vida inteira juntas.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CARTA -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="letter">
+
+                <div class="letter-top">
+
+                    <div class="section-label">
+
+                        para você
+
+                    </div>
+
+
+                    <h2>
+
+                        Minha princesa.
+
+                    </h2>
+
+                </div>
+
+
+                <p>
+
+                    Feliz nosso dia, meu amorzinho!
+
+                </p>
+
+
+                <p>
+
+                    Eu queria conseguir encontrar as palavras perfeitas para explicar
+                    tudo o que você significa para mim. Tudo o que eu sinto por você.
+
+                </p>
+
+
+                <p>
+
+                    Mas talvez não existam palavras e nem ações suficientes que consigam te mostrar isso.
+
+                </p>
+
+
+                <p>
+
+                    Você é uma daquelas pessoas que fazem a vida
+                    ficar mais bonita simplesmente por estarem nela. 
+                    A única que me faz sentir que posso ser eu mesmo, sem medo de julgamentos.
+
+                    E eu me sinto tão sortudo por ter você, por poder chamar você de
+                    minha. Eu sou TÃO feliz com você, minha princesinha.
+                    Queria poder ser, para você, tudo o que você é para mim. 
+                    Você é a melhor parte da minha vida, e eu vou te fazer feliz todos os dias. 
+
+                </p>
+
+
+                <p>
+
+                    Ainda temos muito o que viver juntos. 
+                    Ainda temos muito o que aprender e muito o que construir.
+                    Nunca pensei que um dia realmente pudesse encontrar alguém que me fizesse sentir tão completo,
+                     tão bem.
+
+                </p>
+
+
+                <p>
+
+                    E eu quero que você saiba que, mesmo com todos os desafios que a vida nos apresenta,
+                    eu vou estar sempre ao seu lado. Eu vou te apoiar, te proteger e te amar incondicionalmente. 
+                    Eu prometo.
+
+                </p>
+
+
+                <p>
+
+                    Eu te amo, minha bonequinha.
+
+                </p>
+
+
+                <div class="signature">
+
+                    seu momozi ❤️
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SURPRESA -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="section-label">
+
+                só mais uma supresinha
+
+            </div>
+
+
+            <h2 class="section-title">
+
+                Pode clicar.
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Talvez exista uma última coisa que eu queria
+                te dizer.
+
+            </p>
+
+
+            <button
+                class="secret-button"
+                onclick="revealSecret()">
+
+                CLIQUE AQUI
+
+            </button>
+
+
+            <div id="secret">
+
+                <div class="secret-box">
+
+                    <div class="secret-heart">
+
+                        ❤️
+
+                    </div>
+
+
+                    <h3>
+
+                        Você foi a minha melhor escolha.
+
+                    </h3>
+
+
+                    <p>
+
+                        Eu sei que a vida não é perfeita, e que
+                        nem sempre as coisas saem como planejamos.
+                        Mas eu também sei que, mesmo com todos os 
+                        altos e baixos, você foi a melhor coisa que
+                        já aconteceu na minha vida.
+
+                    </p>
+
+                    <p>
+
+                        Parece que, estar com você, é a única coisa que faz sentido.
+                        É como se você colorisse o meu mundo. Como se me fizesse sentir que 
+                        vale a pena acordar todos os dias pra enfrentar qualquer desafio.
+                        Queria poder te abraçar e te dizer o quanto eu te amo e sou grato por ter alguém
+                        tão incrível na minha vida. Alguém que me faz sentir completo, amado e feliz.
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Eu preciso de você. Eu amo você. Eu sou completamente apaixonado e obcecado por você.
+                            E, se precisasse,
+                            eu escolheria você de novo. E de novo. E de novo. E de novo.
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        Em qualquer lugar.
+
+                        Em qualquer momento.
+
+                        Em qualquer versão da nossa história.
+
+                    </p>
+
+
+                    <p>
+
+                        Eu escolheria você.
+
+                    </p>
+
+
+                    <p>
+
+                        Eu te amo tanto,
+                        minha princesa.
+
+                    </p>
+
+
+                    <p>
+
+                        Você é tudo pra mim. ❤️
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="final-heart">
+
+                ❤️
+
+            </div>
+
+
+            <h2>
+
+                Feliz nosso dia,<br>
+
+                minha vida.
+
+            </h2>
+
+
+            <p>
+
+                05 de novembro
+
+            </p>
+
+
+            <p>
+
+                Que esse seja apenas mais um dos muitos
+                aniversários que ainda vamos comemorar juntos.
+
+            </p>
+
+
+            <p class="final-signature">
+
+                Com amor,<br>
+
+                seu momozi.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        feito especialmente para minha princesa ❤️
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* ==============================
+           ESTRELAS
+        ============================== */
+
+        const stars =
+            document.getElementById("stars");
+
+
+        for (
+            let i = 0;
+            i < 130;
+            i++
+        ) {
+
+            const star =
+                document.createElement("div");
+
+
+            star.classList.add("star");
+
+
+            star.style.left =
+                Math.random() * 100 + "%";
+
+
+            star.style.top =
+                Math.random() * 100 + "%";
+
+
+            star.style.animationDelay =
+                Math.random() * 3 + "s";
+
+
+            stars.appendChild(star);
+
+        }
+
+
+        /* ==============================
+           ENTRAR
+        ============================== */
+
+        function entrar() {
+
+            const intro =
+                document.getElementById("intro");
+
+            intro.classList.add("hidden");
+
+
+            criarCoracoes(15);
+
+        }
+
+
+/* ==============================
+   CONTADOR DO NOSSO AMOR
+============================== */
+
+const relationshipStart =
+    new Date(
+        "November 5, 2023 00:00:00"
+    ).getTime();
+
+
+function updateCountdown() {
+
+    const now =
+        new Date().getTime();
+
+
+    const difference =
+        now - relationshipStart;
+
+
+    if (difference < 0) {
+
+        document.getElementById("days")
+            .textContent = "0";
+
+        document.getElementById("hours")
+            .textContent = "0";
+
+        document.getElementById("minutes")
+            .textContent = "0";
+
+        document.getElementById("seconds")
+            .textContent = "0";
+
+        return;
+    }
+
+
+    const days =
+        Math.floor(
+            difference /
+            (1000 * 60 * 60 * 24)
+        );
+
+
+    const hours =
+        Math.floor(
+            (
+                difference %
+                (1000 * 60 * 60 * 24)
+            ) /
+            (1000 * 60 * 60)
+        );
+
+
+    const minutes =
+        Math.floor(
+            (
+                difference %
+                (1000 * 60 * 60)
+            ) /
+            (1000 * 60)
+        );
+
+
+    const seconds =
+        Math.floor(
+            (
+                difference %
+                (1000 * 60)
+            ) /
+            1000
+        );
+
+
+    document.getElementById("days")
+        .textContent = days;
+
+
+    document.getElementById("hours")
+        .textContent = hours;
+
+
+    document.getElementById("minutes")
+        .textContent = minutes;
+
+
+    document.getElementById("seconds")
+        .textContent = seconds;
+
+}
+
+
+updateCountdown();
+
+
+setInterval(
+    updateCountdown,
+    1000
+);
+
+
+        updateCountdown();
+
+
+        setInterval(
+            updateCountdown,
+            1000
+        );
+
+
+        /* ==============================
+           CONTROLES DA MÚSICA
+        ============================== */
+
+        function playMusic() {
+
+            const music =
+                document.getElementById("music");
+
+
+            music.play()
+                .catch((erro) => {
+
+                    alert(
+                        "Erro ao tocar a música: "
+                        + erro.message
+                    );
+
+                });
+
+        }
+
+
+        function pauseMusic() {
+
+            const music =
+                document.getElementById("music");
+
+
+            music.pause();
+
+        }
+
+
+        /* ==============================
+           SURPRESA
+        ============================== */
+
+        function revealSecret() {
+
+            const secret =
+                document.getElementById("secret");
+
+
+            secret.style.display =
+                "block";
+
+
+            secret.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+
+            criarCoracoes(40);
+
+        }
+
+
+        /* ==============================
+           CORAÇÕES
+        ============================== */
+
+        function criarCoracao() {
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.classList.add("heart");
+
+
+            heart.innerHTML =
+                "♥";
+
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+
+            heart.style.fontSize =
+                Math.random() * 15
+                + 10
+                + "px";
+
+
+            heart.style.animationDuration =
+                Math.random() * 5
+                + 5
+                + "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 10000);
+
+        }
+
+
+        function criarCoracoes(
+            quantidade
+        ) {
+
+            for (
+                let i = 0;
+                i < quantidade;
+                i++
+            ) {
+
+                setTimeout(() => {
+
+                    criarCoracao();
+
+                }, i * 80);
+
+            }
+
+        }
+
+
+        setInterval(() => {
+
+            criarCoracao();
+
+        }, 1200);
+
+    </script>
+
+</body>
+</html>
